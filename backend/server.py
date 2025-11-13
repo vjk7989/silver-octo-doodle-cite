@@ -10,7 +10,7 @@ from typing import List
 import uuid
 from datetime import datetime, timezone
 from gemini_service import get_gemini_service
-from models import ChatRequest, ChatResponse, LegalResponse, ChatSession
+from models import ChatRequest, ChatResponse, LegalResponse, ChatSession, SummarizeRequest, SummaryResponse
 
 
 ROOT_DIR = Path(__file__).parent
