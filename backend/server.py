@@ -79,6 +79,7 @@ async def chat_endpoint(request: ChatRequest):
         
         # Query Gemini for legal information
         logger.info(f"Processing query: {request.query}")
+        gemini_service = get_gemini_service()
         legal_data = gemini_service.get_legal_citation(request.query)
         
         # Create response object
