@@ -101,3 +101,97 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Build a ChatGPT-like UI for lawyers to get citation details using Gemini API for India law. Features include fetching relevant citations, explanations, and detailed data like date, court, and other important information."
+
+backend:
+  - task: "Gemini API Integration for Legal Citations"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/gemini_service.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented GeminiService class with get_legal_citation method. Uses gemini-1.5-flash model. Prompts Gemini to return structured JSON with citation, title, court, date, description, keyPoints, and relatedCases. Handles JSON parsing and fallback responses."
+
+  - task: "Chat API Endpoint"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Created POST /api/chat endpoint that accepts query and optional session_id. Calls Gemini service, stores conversation in MongoDB chat_history collection, and returns structured legal response with session_id."
+
+  - task: "Session History Endpoint"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Created GET /api/sessions/{session_id} endpoint to retrieve chat history for a specific session from MongoDB."
+
+  - task: "MongoDB Chat History Storage"
+    implemented: true
+    working: "NA"
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Implemented chat history storage in MongoDB. Each query and response is stored with session_id, query text, response data, and timestamp in chat_history collection."
+
+frontend:
+  - task: "Chat Interface Component"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/ChatInterface.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Built ChatGPT-like UI with modern minimal design, yellowish-orange theme, message bubbles, typing indicators, and legal citation display. Integrated with backend API replacing mock data. Uses axios to POST to /api/chat endpoint."
+
+  - task: "Legal Response Display Component"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/ChatInterface.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Created LegalResponse component to display citation header, metadata (court, date), description in card, key points as bullet list, and related cases with border accent. Properly formatted for legal content."
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 0
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Chat API Endpoint"
+    - "Gemini API Integration for Legal Citations"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "main"
+    message: "Backend implementation complete with Gemini API integration. Need to test: 1) POST /api/chat endpoint with various legal queries (Section 420 IPC, Article 21, case law queries) 2) Verify Gemini responses are properly structured 3) Check MongoDB storage of chat history 4) Test error handling for invalid queries. API key is configured in backend .env file."
