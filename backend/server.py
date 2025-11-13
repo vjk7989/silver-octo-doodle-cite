@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import List
 import uuid
 from datetime import datetime, timezone
-from gemini_service import gemini_service
+from gemini_service import get_gemini_service
 from models import ChatRequest, ChatResponse, LegalResponse, ChatSession
 
 
