@@ -91,5 +91,11 @@ Return only the JSON object, no additional text."""
             logger.error(f"Error querying Gemini: {e}")
             raise
 
-# Create a singleton instance
-gemini_service = GeminiService()
+# Lazy initialization - will be created when first accessed
+_gemini_service_instance = None
+
+def get_gemini_service():
+    global _gemini_service_instance
+    if _gemini_service_instance is None:
+        _gemini_service_instance = GeminiService()
+    return _gemini_service_instance
