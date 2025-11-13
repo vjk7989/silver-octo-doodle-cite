@@ -202,57 +202,112 @@ const LegalResponse = ({ data }) => {
     return <p className="text-sm leading-relaxed text-gray-700">{data}</p>;
   }
 
+  // Handle old format for backward compatibility
+  if (data.citation && !data.citations) {
+    return (
+      <div className="space-y-4">
+        <div className="space-y-1">
+          <h3 className="font-semibold text-lg text-gray-900">{data.citation}</h3>
+          <p className="text-base font-medium text-orange-600">{data.title}</p>
+        </div>
+        <div className="flex flex-wrap gap-4 text-sm">
+          <div className="flex items-center gap-1">
+            <span className="font-medium text-gray-700">Court:</span>
+            <span className="text-gray-600">{data.court}</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <span className="font-medium text-gray-700">Date:</span>
+            <span className="text-gray-600">{new Date(data.date).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+          </div>
+        </div>
+        <Card className="p-4 bg-white border-orange-100">
+          <p className="text-sm leading-relaxed text-gray-700">{data.description}</p>
+        </Card>
+      </div>
+    );
+  }
+
+  // New format with multiple citations in table
   return (
-    <div className="space-y-4">
-      {/* Citation Header */}
-      <div className="space-y-1">
-        <h3 className="font-semibold text-lg text-gray-900">{data.citation}</h3>
-        <p className="text-base font-medium text-orange-600">{data.title}</p>
-      </div>
-
-      {/* Metadata */}
-      <div className="flex flex-wrap gap-4 text-sm">
-        <div className="flex items-center gap-1">
-          <span className="font-medium text-gray-700">Court:</span>
-          <span className="text-gray-600">{data.court}</span>
-        </div>
-        <div className="flex items-center gap-1">
-          <span className="font-medium text-gray-700">Date:</span>
-          <span className="text-gray-600">{new Date(data.date).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-        </div>
-      </div>
-
-      {/* Description */}
-      <Card className="p-4 bg-white border-orange-100">
-        <p className="text-sm leading-relaxed text-gray-700">{data.description}</p>
-      </Card>
-
-      {/* Key Points */}
-      {data.keyPoints && data.keyPoints.length > 0 && (
-        <div>
-          <h4 className="font-medium text-gray-900 mb-2">Key Points:</h4>
-          <ul className="space-y-1.5">
-            {data.keyPoints.map((point, idx) => (
-              <li key={idx} className="flex gap-2 text-sm text-gray-700">
-                <span className="text-orange-500 font-bold">•</span>
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
+    <div className="space-y-5">
+      {/* Main Response Summary */}
+      {data.mainResponse && (
+        <div className="p-4 bg-gradient-to-r from-orange-50 to-amber-50 rounded-lg border border-orange-200">
+          <p className="text-sm leading-relaxed text-gray-800 font-medium">{data.mainResponse}</p>
         </div>
       )}
 
-      {/* Related Cases */}
-      {data.relatedCases && data.relatedCases.length > 0 && (
-        <div>
-          <h4 className="font-medium text-gray-900 mb-2">Related Cases:</h4>
-          <ul className="space-y-1.5">
-            {data.relatedCases.map((caseItem, idx) => (
-              <li key={idx} className="text-sm text-gray-700 pl-4 border-l-2 border-orange-300">
-                {caseItem}
-              </li>
-            ))}
-          </ul>
+      {/* Citations Table */}
+      {data.citations && data.citations.length > 0 && (
+        <div className="space-y-3">
+          <h4 className="font-semibold text-gray-900 text-base flex items-center gap-2">
+            <span className="text-orange-500">📚</span>
+            Relevant Citations ({data.citations.length})
+          </h4>
+          
+          <div className="overflow-x-auto border border-orange-200 rounded-lg">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="bg-gradient-to-r from-orange-100 to-amber-100 border-b border-orange-200">
+                  <th className="text-left p-3 font-semibold text-gray-800 w-1/6">Citation</th>
+                  <th className="text-left p-3 font-semibold text-gray-800 w-1/4">Title</th>
+                  <th className="text-left p-3 font-semibold text-gray-800 w-1/6">Court/Authority</th>
+                  <th className="text-left p-3 font-semibold text-gray-800 w-24">Date</th>
+                  <th className="text-left p-3 font-semibold text-gray-800">Relevance</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.citations.map((citation, idx) => (
+                  <tr 
+                    key={idx} 
+                    className={`border-b border-orange-100 hover:bg-orange-50 transition-colors ${
+                      idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'
+                    }`}
+                  >
+                    <td className="p-3 text-gray-700 font-medium align-top">
+                      {citation.citation}
+                    </td>
+                    <td className="p-3 text-gray-800 align-top">
+                      <div className="font-medium text-orange-700">{citation.title}</div>
+                      <div className="text-xs text-gray-600 mt-1 leading-relaxed">
+                        {citation.description}
+                      </div>
+                    </td>
+                    <td className="p-3 text-gray-700 align-top">
+                      {citation.court}
+                    </td>
+                    <td className="p-3 text-gray-600 align-top whitespace-nowrap">
+                      {new Date(citation.date).toLocaleDateString('en-IN', { 
+                        year: 'numeric', 
+                        month: 'short', 
+                        day: 'numeric' 
+                      })}
+                    </td>
+                    <td className="p-3 text-gray-700 align-top text-xs">
+                      {citation.relevance}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* Key Points */}
+      {data.keyPoints && data.keyPoints.length > 0 && (
+        <div className="space-y-2">
+          <h4 className="font-semibold text-gray-900 text-base">Key Points:</h4>
+          <div className="bg-white border border-orange-200 rounded-lg p-4">
+            <ul className="space-y-2">
+              {data.keyPoints.map((point, idx) => (
+                <li key={idx} className="flex gap-3 text-sm text-gray-700">
+                  <span className="text-orange-500 font-bold text-lg leading-none">•</span>
+                  <span className="flex-1 leading-relaxed">{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       )}
     </div>
