@@ -68,6 +68,57 @@ async def get_status_checks():
     
     return status_checks
 
+@api_router.post("/chat", response_model=ChatResponse)
+async def chat_endpoint(request: ChatRequest):
+    """
+    Main chat endpoint for legal citation queries.
+    """
+    try:
+        # Get or create session
+        session_id = request.session_id or str(uuid.uuid4())
+        
+        # Query Gemini for legal information
+        logger.info(f"Processing query: {request.query}")
+        legal_data = gemini_service.get_legal_citation(request.query)
+        
+        # Create response object
+        legal_response = LegalResponse(**legal_data)
+        
+        # Store in MongoDB for history
+        chat_doc = {
+            "session_id": session_id,
+            "query": request.query,
+            "response": legal_data,
+            "timestamp": datetime.utcnow().isoformat()
+        }
+        await db.chat_history.insert_one(chat_doc)
+        
+        return ChatResponse(
+            response=legal_response,
+            session_id=session_id
+        )
+        
+    except Exception as e:
+        logger.error(f"Error in chat endpoint: {e}")
+        raise HTTPException(status_code=500, detail=f"Error processing query: {str(e)}")
+
+@api_router.get("/sessions/{session_id}")
+async def get_session_history(session_id: str):
+    """
+    Get chat history for a specific session.
+    """
+    try:
+        history = await db.chat_history.find(
+            {"session_id": session_id},
+            {"_id": 0}
+        ).to_list(100)
+        
+        return {"session_id": session_id, "history": history}
+        
+    except Exception as e:
+        logger.error(f"Error fetching session history: {e}")
+        raise HTTPException(status_code=500, detail=f"Error fetching history: {str(e)}")
+
 # Include the router in the main app
 app.include_router(api_router)
 
