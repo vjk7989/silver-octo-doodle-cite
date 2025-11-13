@@ -17,41 +17,61 @@ class GeminiService:
         
     def get_legal_citation(self, query: str) -> Dict[str, Any]:
         """
-        Query Gemini for Indian legal citations and return structured data.
+        Query Gemini for Indian legal citations and return structured data with multiple citations.
         """
         try:
-            # Enhanced prompt for Indian law citations
+            # Enhanced prompt for Indian law citations with multiple results
             prompt = f"""You are an expert legal research assistant specializing in Indian law. 
 Provide detailed information about the following legal query related to Indian law.
 
 Query: {query}
 
-Provide your response in the following JSON format:
+Provide your response in the following JSON format with AT LEAST 3 RELEVANT CITATIONS in tabular format:
 {{
-  "citation": "Official legal citation (e.g., 'Section 420, Indian Penal Code, 1860' or 'Article 21, Constitution of India')",
-  "title": "Brief title or heading of the provision",
-  "court": "Court/Authority (e.g., 'Supreme Court of India', 'Legislative', 'Constitutional Provision', 'High Court')",
-  "date": "Date in YYYY-MM-DD format (enactment date or judgment date)",
-  "description": "Detailed explanation of the provision, section, or case law. Include the full text if it's a statutory provision.",
-  "keyPoints": [
-    "Key point 1: Important aspect or implication",
-    "Key point 2: Punishment/remedy/procedure details",
-    "Key point 3: Relevant procedural information",
-    "Key point 4: Any important notes or conditions"
+  "mainResponse": "A brief summary answer to the query (2-3 sentences)",
+  "citations": [
+    {{
+      "citation": "Official legal citation",
+      "title": "Brief title or heading",
+      "court": "Court/Authority name",
+      "date": "YYYY-MM-DD",
+      "description": "Detailed explanation of this citation",
+      "relevance": "Why this citation is relevant to the query"
+    }},
+    {{
+      "citation": "Second citation",
+      "title": "Title",
+      "court": "Court name",
+      "date": "YYYY-MM-DD",
+      "description": "Explanation",
+      "relevance": "Relevance"
+    }},
+    {{
+      "citation": "Third citation",
+      "title": "Title",
+      "court": "Court name",
+      "date": "YYYY-MM-DD",
+      "description": "Explanation",
+      "relevance": "Relevance"
+    }}
   ],
-  "relatedCases": [
-    "Case Name v. Case Name (Year) - Brief relevance",
-    "Another Case v. Respondent (Year) - Brief relevance"
+  "keyPoints": [
+    "Key point 1 about the overall topic",
+    "Key point 2 with practical implications",
+    "Key point 3 with procedural details"
   ]
 }}
 
-Important:
-- If the query is about a statutory provision (IPC, CrPC, CPC, Constitution, etc.), provide the exact text of that provision
-- Include landmark Supreme Court or High Court cases that have interpreted this provision
-- Provide accurate dates (enactment for statutes, judgment for cases)
-- Include practical implications and procedural details
-- If it's a case law query, provide case citation, court, judges, date, facts, and ratio decidendi
-- Ensure all information is accurate and relevant to Indian law only
+CRITICAL REQUIREMENTS:
+- Include AT LEAST 3 citations (can be more if relevant)
+- For statutory provisions: Include the main section + related sections + landmark cases
+- For case law queries: Include the main case + related precedents + subsequent cases
+- For constitutional queries: Include the article + related articles + landmark interpretations
+- Prioritize RECENT and MOST RELEVANT citations
+- Include mix of: primary legal sources (statutes/constitution), case law, and recent interpretations
+- Dates should be actual dates (for statutes: enactment date, for cases: judgment date)
+- Ensure all citations are accurate and from Indian law only
+- Each citation must have clear relevance to the query
 
 Return only the JSON object, no additional text."""
 
