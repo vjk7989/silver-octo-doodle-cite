@@ -17,6 +17,8 @@ const ChatInterface = () => {
   }]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [sessionId, setSessionId] = useState(null);
+  const [error, setError] = useState(null);
   const scrollRef = useRef(null);
   const textareaRef = useRef(null);
 
