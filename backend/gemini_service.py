@@ -18,15 +18,22 @@ class GeminiService:
     def get_legal_citation(self, query: str) -> Dict[str, Any]:
         """
         Query Gemini for Indian legal citations and return structured data with multiple citations.
+        Strictly only answers law-related queries.
         """
         try:
-            # Enhanced prompt for Indian law citations with multiple results
-            prompt = f"""You are an expert legal research assistant specializing in Indian law. 
-Provide detailed information about the following legal query related to Indian law.
+            # Enhanced prompt for Indian law citations with multiple results and strict filtering
+            prompt = f"""You are an expert legal research assistant specializing EXCLUSIVELY in Indian law. 
+
+CRITICAL INSTRUCTION: You MUST ONLY respond to queries related to Indian law, legal provisions, case law, constitutional matters, statutes, or legal procedures. If the query is NOT related to Indian law, legal matters, or jurisprudence, you MUST respond with the following JSON:
+{{
+  "mainResponse": "I apologize, but I can only assist with queries related to Indian law, legal provisions, case law, and constitutional matters. Please ask about Indian legal topics such as IPC sections, constitutional articles, case law, legal procedures, or any other Indian legal matter.",
+  "citations": [],
+  "keyPoints": ["This assistant is specialized for Indian law queries only", "Please ask about legal provisions, case law, statutes, or legal procedures", "Examples: IPC sections, constitutional articles, landmark judgments, legal doctrines"]
+}}
 
 Query: {query}
 
-Provide your response in the following JSON format with AT LEAST 3 RELEVANT CITATIONS in tabular format:
+If the query IS related to Indian law, provide your response in the following JSON format with AT LEAST 3 RELEVANT CITATIONS:
 {{
   "mainResponse": "A brief summary answer to the query (2-3 sentences)",
   "citations": [
