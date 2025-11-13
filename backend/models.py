@@ -25,6 +25,11 @@ class Citation(BaseModel):
     date: str
     description: str
     relevance: str
+    judges: Optional[str] = None
+    parties: Optional[str] = None
+    facts: Optional[str] = None
+    ratio: Optional[str] = None
+    outcome: Optional[str] = None
 
 class LegalResponse(BaseModel):
     mainResponse: str
