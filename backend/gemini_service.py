@@ -145,6 +145,60 @@ Return only the JSON object, no additional text."""
         except Exception as e:
             logger.error(f"Error querying Gemini: {e}")
             raise
+    
+    def summarize_legal_content(self, content: str) -> Dict[str, Any]:
+        """
+        Summarize legal content (case law, statutes, judgments).
+        """
+        try:
+            prompt = f"""You are an expert legal research assistant. Summarize the following legal content in a clear, concise manner suitable for lawyers.
+
+Legal Content to Summarize:
+{content}
+
+Provide your response in the following JSON format:
+{{
+  "summary": "A concise 2-3 paragraph summary of the main legal points",
+  "keyTakeaways": [
+    "Key takeaway 1",
+    "Key takeaway 2",
+    "Key takeaway 3"
+  ],
+  "legalPrinciples": [
+    "Main legal principle 1",
+    "Main legal principle 2"
+  ]
+}}
+
+Return only the JSON object, no additional text."""
+
+            response = self.model.generate_content(prompt)
+            response_text = response.text.strip()
+            
+            # Clean markdown code blocks
+            if response_text.startswith('```json'):
+                response_text = response_text[7:]
+            if response_text.startswith('```'):
+                response_text = response_text[3:]
+            if response_text.endswith('```'):
+                response_text = response_text[:-3]
+            
+            response_text = response_text.strip()
+            
+            try:
+                parsed_data = json.loads(response_text)
+                return parsed_data
+            except json.JSONDecodeError as e:
+                logger.error(f"Failed to parse summary JSON: {e}")
+                return {
+                    "summary": response_text,
+                    "keyTakeaways": [],
+                    "legalPrinciples": []
+                }
+                
+        except Exception as e:
+            logger.error(f"Error summarizing content: {e}")
+            raise
 
 # Lazy initialization - will be created when first accessed
 _gemini_service_instance = None
