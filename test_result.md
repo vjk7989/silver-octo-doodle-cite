@@ -107,51 +107,63 @@ user_problem_statement: "Build a ChatGPT-like UI for lawyers to get citation det
 backend:
   - task: "Gemini API Integration for Legal Citations"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/gemini_service.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GeminiService class with get_legal_citation method. Uses gemini-1.5-flash model. Prompts Gemini to return structured JSON with citation, title, court, date, description, keyPoints, and relatedCases. Handles JSON parsing and fallback responses."
+      - working: true
+        agent: "testing"
+        comment: "Fixed critical issue: gemini-1.5-flash model no longer available. Updated to use gemini-flash-latest model. Tested with multiple legal queries (Section 420 IPC, Article 21, Kesavananda Bharati case). All responses properly structured with accurate legal information, relevant citations, key points, and related cases. JSON parsing working correctly."
 
   - task: "Chat API Endpoint"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created POST /api/chat endpoint that accepts query and optional session_id. Calls Gemini service, stores conversation in MongoDB chat_history collection, and returns structured legal response with session_id."
+      - working: true
+        agent: "testing"
+        comment: "Comprehensive testing completed. POST /api/chat endpoint working perfectly. Tested with various legal queries including Section 420 IPC, Article 21 Constitution, and case law queries. Response structure validated: contains response object with all required fields (citation, title, court, date, description, keyPoints, relatedCases) and session_id. Session creation and reuse working correctly. Error handling for malformed requests working (returns 422 for missing query field)."
 
   - task: "Session History Endpoint"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created GET /api/sessions/{session_id} endpoint to retrieve chat history for a specific session from MongoDB."
+      - working: true
+        agent: "testing"
+        comment: "GET /api/sessions/{session_id} endpoint tested and working. Successfully retrieves chat history with proper structure containing session_id and history array. Tested with session containing multiple queries and verified all conversations are properly stored and retrieved."
 
   - task: "MongoDB Chat History Storage"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented chat history storage in MongoDB. Each query and response is stored with session_id, query text, response data, and timestamp in chat_history collection."
+      - working: true
+        agent: "testing"
+        comment: "MongoDB storage verified working correctly. Chat history properly stored in chat_history collection with session_id, query, response, and timestamp fields. Session history retrieval confirms data persistence. Multiple queries within same session properly linked by session_id."
 
 frontend:
   - task: "Chat Interface Component"
