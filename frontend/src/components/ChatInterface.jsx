@@ -39,20 +39,52 @@ const ChatInterface = () => {
     };
 
     setMessages(prev => [...prev, userMessage]);
+    const queryText = input.trim();
     setInput('');
     setIsLoading(true);
+    setError(null);
 
-    // Simulate API delay
-    setTimeout(() => {
-      const mockData = getMockResponse(input);
+    try {
+      // Call backend API
+      const response = await axios.post(`${API}/chat`, {
+        query: queryText,
+        session_id: sessionId
+      });
+
+      // Update session ID if this is the first message
+      if (!sessionId && response.data.session_id) {
+        setSessionId(response.data.session_id);
+      }
+
       const assistantMessage = {
         role: 'assistant',
-        content: mockData,
+        content: response.data.response,
         timestamp: new Date()
       };
       setMessages(prev => [...prev, assistantMessage]);
+      
+    } catch (err) {
+      console.error('Error fetching legal citation:', err);
+      setError('Failed to get response. Please try again.');
+      
+      // Add error message to chat
+      const errorMessage = {
+        role: 'assistant',
+        content: {
+          citation: 'Error',
+          title: 'Unable to Process Request',
+          court: 'System',
+          date: new Date().toISOString().split('T')[0],
+          description: 'Sorry, I encountered an error processing your request. Please try again or rephrase your query.',
+          keyPoints: ['Check your internet connection', 'Try rephrasing your query', 'Contact support if the issue persists'],
+          relatedCases: []
+        },
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   const handleKeyDown = (e) => {
