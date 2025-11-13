@@ -96,15 +96,20 @@ Return only the JSON object, no additional text."""
             except json.JSONDecodeError as e:
                 logger.error(f"Failed to parse JSON response: {e}")
                 logger.error(f"Response text: {response_text}")
-                # Return a fallback response
+                # Return a fallback response with multiple citations
                 return {
-                    "citation": "Legal Information",
-                    "title": "Response from Legal Assistant",
-                    "court": "Information",
-                    "date": "2024-01-01",
-                    "description": response_text,
-                    "keyPoints": [],
-                    "relatedCases": []
+                    "mainResponse": "Unable to parse structured response. Here is the information received:",
+                    "citations": [
+                        {
+                            "citation": "Legal Information",
+                            "title": "Response from Legal Assistant",
+                            "court": "Information",
+                            "date": "2024-01-01",
+                            "description": response_text[:500],
+                            "relevance": "Direct response to query"
+                        }
+                    ],
+                    "keyPoints": []
                 }
                 
         except Exception as e:
