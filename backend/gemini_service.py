@@ -43,7 +43,12 @@ If the query IS related to Indian law, provide your response in the following JS
       "court": "Court/Authority name",
       "date": "YYYY-MM-DD",
       "description": "Detailed explanation of this citation",
-      "relevance": "Why this citation is relevant to the query"
+      "relevance": "Why this citation is relevant to the query",
+      "judges": "Names of judges (for case law)",
+      "parties": "Petitioner v. Respondent (for case law)",
+      "facts": "Brief facts of the case (for case law)",
+      "ratio": "Ratio decidendi - legal principle established (for case law)",
+      "outcome": "Court's decision/judgment (for case law)"
     }},
     {{
       "citation": "Second citation",
@@ -51,7 +56,12 @@ If the query IS related to Indian law, provide your response in the following JS
       "court": "Court name",
       "date": "YYYY-MM-DD",
       "description": "Explanation",
-      "relevance": "Relevance"
+      "relevance": "Relevance",
+      "judges": "Judge names if applicable",
+      "parties": "Parties if case law",
+      "facts": "Facts if case law",
+      "ratio": "Legal principle",
+      "outcome": "Decision"
     }},
     {{
       "citation": "Third citation",
@@ -59,7 +69,12 @@ If the query IS related to Indian law, provide your response in the following JS
       "court": "Court name",
       "date": "YYYY-MM-DD",
       "description": "Explanation",
-      "relevance": "Relevance"
+      "relevance": "Relevance",
+      "judges": "Judge names if applicable",
+      "parties": "Parties if case law",
+      "facts": "Facts if case law",
+      "ratio": "Legal principle",
+      "outcome": "Decision"
     }}
   ],
   "keyPoints": [
