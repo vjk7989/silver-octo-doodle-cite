@@ -87,13 +87,21 @@ If the query IS related to Indian law, provide your response in the following JS
 CRITICAL REQUIREMENTS:
 - Include AT LEAST 3 citations (can be more if relevant)
 - For statutory provisions: Include the main section + related sections + landmark cases
-- For case law queries: Include the main case + related precedents + subsequent cases
+- For case law queries: Include COMPLETE CASE DETAILS with:
+  * Full case name (parties)
+  * Bench composition (judges names)
+  * Complete facts of the case
+  * Ratio decidendi (legal principle established)
+  * Holding/outcome
+  * Related precedents and subsequent cases
 - For constitutional queries: Include the article + related articles + landmark interpretations
 - Prioritize RECENT and MOST RELEVANT citations
 - Include mix of: primary legal sources (statutes/constitution), case law, and recent interpretations
 - Dates should be actual dates (for statutes: enactment date, for cases: judgment date)
 - Ensure all citations are accurate and from Indian law only
 - Each citation must have clear relevance to the query
+- For case law, include judges, parties, facts, ratio, and outcome fields
+- For statutory provisions, these fields can be "N/A" or omitted
 
 Return only the JSON object, no additional text."""
 
