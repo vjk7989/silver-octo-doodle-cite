@@ -18,14 +18,18 @@ class ChatRequest(BaseModel):
     query: str
     session_id: Optional[str] = None
 
-class LegalResponse(BaseModel):
+class Citation(BaseModel):
     citation: str
     title: str
     court: str
     date: str
     description: str
+    relevance: str
+
+class LegalResponse(BaseModel):
+    mainResponse: str
+    citations: List[Citation] = []
     keyPoints: List[str] = []
-    relatedCases: List[str] = []
 
 class ChatResponse(BaseModel):
     response: LegalResponse
