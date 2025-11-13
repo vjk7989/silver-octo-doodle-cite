@@ -39,3 +39,11 @@ class LegalResponse(BaseModel):
 class ChatResponse(BaseModel):
     response: LegalResponse
     session_id: str
+
+class SummarizeRequest(BaseModel):
+    content: str
+
+class SummaryResponse(BaseModel):
+    summary: str
+    keyTakeaways: List[str] = []
+    legalPrinciples: List[str] = []
